@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kantor AI Jin</title>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3efe6; --bg2:#ece6d8; --card:#fffdf7; --card2:#f7f1e3; --ink:#1c1914; --muted:#6f675a; --line:#ddd3bf;
+    --mint:#0f9d74; --mint-bg:#d9f2e7; --amber:#b97d0e; --amber-bg:#fbeecd; --stone:#8a8172; --stone-bg:#e9e2d3;
+    --coral:#d95d43; --teal-dark:#123f35; --office-bg:#e9e2d0; --chip:#243b4a; --chip-ink:#eaf6ff;
+    --shadow:0 10px 30px rgba(60,45,10,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161310; --bg2:#1c1915; --card:#24211c; --card2:#2a2721; --ink:#f2ead9; --muted:#b8ad99; --line:#3d382f;
+      --mint:#3ed6a5; --mint-bg:#173b30; --amber:#f2b84b; --amber-bg:#3d3016; --stone:#c9bda6; --stone-bg:#33302a;
+      --coral:#ff8a70; --teal-dark:#3ed6a5; --office-bg:#101820; --chip:#2e4a5e; --chip-ink:#eaf6ff;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  button{font:inherit;min-height:44px;cursor:pointer}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+  /* header */
+  .top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+  .top h1{font-size:clamp(28px,5vw,44px);line-height:1.02;letter-spacing:-.03em;margin:0;font-weight:800}
+  .top h1 span{color:var(--mint)}
+  .top p{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:560px}
+  .stamp{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap}
+  .stamp b{color:var(--mint)}
+  /* office */
+  .office-card{background:var(--office-bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .office{position:relative;aspect-ratio: 16/10.2;min-height:340px}
+  .office svg{position:absolute;inset:0;width:100%;height:100%}
+  .room-btn{position:absolute;transform:translate(-50%,-50%);background:var(--chip);color:var(--chip-ink);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:6px;min-height:36px;z-index:3}
+  .room-btn .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .room-btn[aria-pressed="true"]{outline:2px solid var(--mint);outline-offset:2px;background:#175e4a;color:#fff}
+  .dot-run{background:#3ed6a5}.dot-wait{background:#f2b84b}.dot-watch{background:#d8cfbc}
+  .agent-tag{position:absolute;transform:translate(-50%,-50%);background:#111;color:#fff;border-radius:999px;padding:5px 10px 5px 7px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center;z-index:2;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+  .agent-tag i{width:8px;height:8px;border-radius:50%;display:block}
+  @media(max-width:560px){
+    .office{aspect-ratio:auto;height:380px}
+    .room-btn{font-size:10.5px;padding:6px 8px}
+    .agent-tag{display:none}
+  }
+  /* detail popover-like panel */
+  .detail{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+  .detail h2{margin:0;font-size:19px;letter-spacing:-.01em}
+  .detail h2 em{font-style:normal;color:var(--mint)}
+  .detail p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+  .detail .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pill{font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 10px;background:var(--card2);border:1px solid var(--line)}
+  .pill.run{background:var(--mint-bg);color:var(--mint);border-color:transparent}
+  .pill.wait{background:var(--amber-bg);color:var(--amber);border-color:transparent}
+  .pill.watch{background:var(--stone-bg);color:var(--stone);border-color:transparent}
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 2px 18px;font-weight:700;font-size:14.5px}
+  .legend span{display:inline-flex;gap:8px;align-items:center}
+  .legend i{width:11px;height:11px;border-radius:50%;display:block}
+  /* highlight card like reference */
+  .highlight{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 18px;box-shadow:var(--shadow);margin-bottom:18px}
+  .highlight:before,.highlight:after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--coral)}
+  .highlight:before{left:26px}.highlight:after{right:26px}
+  .highlight .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .big-money{font-family:"IBM Plex Mono",monospace;font-size:clamp(42px,8vw,64px);font-weight:700;color:var(--mint);line-height:1;margin:8px 0 2px;letter-spacing:-.03em}
+  .big-money small{font-size:.42em;color:var(--muted);font-weight:500;letter-spacing:0}
+  .bar{height:16px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:14px 0 12px}
+  .bar i{display:block;height:100%;background:var(--mint);border-radius:999px}
+  .highlight p{margin:4px 0;color:var(--muted);font-size:15px}
+  .highlight p b{color:var(--ink)}
+  .highlight .zero{color:var(--coral);font-weight:800}
+  /* desk grid */
+  .section-title{font-size:20px;letter-spacing:-.02em;margin:26px 0 4px}
+  .section-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .desk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;width:100%;color:var(--ink);box-shadow:var(--shadow)}
+  .desk:hover{border-color:var(--mint)}
+  .desk .d-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .desk h3{margin:0;font-size:16.5px;line-height:1.25}
+  .desk .who{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+  .status{font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:5px 8px;white-space:nowrap}
+  .status.run{background:var(--mint-bg);color:var(--mint)} .status.wait{background:var(--amber-bg);color:var(--amber)} .status.watch{background:var(--stone-bg);color:var(--stone)}
+  .desk p{color:var(--muted);font-size:13.5px;margin:9px 0 0}
+  .desk .num{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--ink)}
+  .mini-bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+  .mini-bar i{display:block;height:100%;background:var(--mint)}
+  /* log */
+  .log{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;box-shadow:var(--shadow)}
+  .log li{list-style:none}
+  .log ul{margin:0;padding:0}
+  .log .row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .log .row:last-child{border-bottom:none}
+  .log time{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--mint);font-weight:700;white-space:nowrap;padding-top:2px;min-width:52px}
+  .log .row p{margin:0;font-size:14.5px}
+  .log .row p span{color:var(--muted)}
+  footer{color:var(--muted);font-size:13px;margin-top:20px;line-height:1.6}
+  footer b{color:var(--ink)}
+  /* widget */
+  .widget{display:none}
+  html[data-hatch-view="widget"] .app{display:none}
+  html[data-hatch-view="widget"] .widget{display:flex;flex-direction:column;justify-content:center;gap:6px;height:100vh;padding:14px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+  html[data-hatch-view="widget"] body{background:transparent}
+  .widget .w-title{font-weight:800;font-size:15px;display:flex;gap:8px;align-items:center}
+  .widget .w-big{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:700;color:var(--mint);line-height:1}
+  .widget p{margin:0;font-size:12.5px;color:var(--muted)}
+  html[data-hatch-size="small"] .widget p.extra{display:none}
+  html[data-hatch-target="tv"] .wrap{max-width:1200px}
+  @media (prefers-reduced-motion: no-preference){
+    .pulse{animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  }
+</style>
+</head>
+<body>
+
+<!-- WIDGET -->
+<section class="widget" aria-label="Ringkasan Kantor AI Jin">
+  <div class="w-title">🐢 Kantor AI Jin</div>
+  <div class="w-big">2 meja jalan</div>
+  <p>Render tidur 12.047 / 19.890 frame · 61%</p>
+  <p class="extra">make.fun hari ini: 4 submit · $545 · sisa 1 slot</p>
+  <p class="extra">2 keputusan menunggu kamu</p>
+</section>
+
+<!-- APP -->
+<div class="app wrap">
+  <header class="top">
+    <div>
+      <h1>Kantor AI <span>Jin</span></h1>
+      <p>Semua kerjaan kita dalam satu ruangan — Shorts, video panjang, make.fun, keuangan RT, sampai pantauan. Ketuk nama mejanya buat lihat isinya.</p>
+    </div>
+    <div class="stamp">Snapshot · <b>Selasa, 1 Des 2026 · 20.14 WIB</b></div>
+  </header>
+
+  <!-- OFFICE -->
+  <div class="office-card">
+    <div class="office" role="group" aria-label="Denah kantor isometrik">
+      <svg viewBox="0 0 800 510" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- floor diamond -->
+        <polygon points="400,52 748,232 400,458 52,232" fill="#2b2118"/>
+        <polygon points="400,52 748,232 400,458 52,232" fill="none" stroke="#6b5a44" stroke-width="6"/>
+        <!-- inner floor -->
+        <polygon points="400,84 700,234 400,426 100,234" fill="#3a2d20"/>
+        <!-- road strip -->
+        <polygon points="180,330 560,150 610,176 230,356" fill="#241c14"/>
+        <line x1="205" y1="338" x2="585" y2="158" stroke="#8a7a5c" stroke-width="2" stroke-dasharray="14 10"/>
+        <!-- back walls -->
+        <polygon points="400,52 748,232 748,150 400,-30" fill="#1d2a38"/>
+        <polygon points="52,232 400,52 400,-30 52,150" fill="#16222e"/>
+        <!-- wall chart -->
+        <g transform="translate(505,62) skewY(13)">
+          <rect x="0" y="0" width="150" height="58" rx="4" fill="#0f1c28" stroke="#3ed6a5" stroke-opacity=".4"/>
+          <text x="8" y="16" fill="#9fb4c4" font-size="9" font-family="monospace">Target $1.000</text>
+          <polyline points="8,46 34,34 58,40 84,24 110,30 140,14" fill="none" stroke="#3ed6a5" stroke-width="2.5"/>
+        </g>
+        <!-- windows left -->
+        <g opacity=".9">
+          <rect x="238" y="66" width="44" height="52" rx="3" fill="#1d3a5f" transform="skewY(-13)"/>
+          <rect x="292" y="52" width="44" height="52" rx="3" fill="#1d3a5f" transform="skewY(-13)"/>
+          <circle cx="258" cy="118" r="3" fill="#ffd97a"/>
+          <circle cx="314" cy="104" r="3" fill="#ffd97a"/>
+        </g>
+        <!-- moon window right -->
+        <g transform="translate(618,120) skewY(13)">
+          <rect x="0" y="0" width="42" height="50" rx="3" fill="#1d3a5f"/>
+          <circle cx="28" cy="14" r="6" fill="#e8eef5"/>
+          <circle cx="25" cy="12" r="5" fill="#1d3a5f"/>
+        </g>
+        <!-- desks -->
+        <g>
+          <!-- desk shorts -->
+          <polygon points="150,250 250,200 300,226 200,276" fill="#c9a06a"/>
+          <rect x="196" y="196" width="34" height="24" rx="2" fill="#7ee0ff" transform="skewY(-12)"/>
+          <!-- desk video panjang -->
+          <polygon points="300,300 410,246 462,272 352,326" fill="#b98f56"/>
+          <rect x="352" y="238" width="40" height="26" rx="2" fill="#3ed6a5" opacity=".85" transform="skewY(-12)"/>
+          <!-- desk makefun -->
+          <polygon points="470,286 580,232 632,258 522,312" fill="#c9a06a"/>
+          <rect x="522" y="224" width="36" height="24" rx="2" fill="#f2b84b" transform="skewY(-12)"/>
+          <!-- desk RT -->
+          <polygon points="250,368 350,318 400,344 300,394" fill="#a97f4c"/>
+          <!-- kantin -->
+          <circle cx="600" cy="180" r="16" fill="#e8e2d4"/><circle cx="636" cy="192" r="12" fill="#e8e2d4"/>
+          <rect x="586" y="150" width="70" height="10" rx="4" fill="#8a6f4d"/>
+          <!-- plant -->
+          <circle cx="92" cy="238" r="10" fill="#2e7d5b"/><circle cx="102" cy="228" r="8" fill="#3a9a72"/>
+          <!-- turtle mascot Jin: kura-kura helm merah -->
+          <g transform="translate(392,196)">
+            <ellipse cx="0" cy="14" rx="20" ry="10" fill="#4c9a5f"/>
+            <circle cx="14" cy="4" r="9" fill="#6fbf7f"/>
+            <path d="M5,-2 a10,10 0 0 1 18,0 z" fill="#d93a2b"/>
+            <circle cx="17" cy="3" r="1.6" fill="#111"/>
+          </g>
+          <!-- sofa rapat -->
+          <polygon points="560,330 660,282 696,300 596,348" fill="#5b7a8c"/>
+        </g>
+      </svg>
+
+      <span class="agent-tag" style="left:36%;top:24%"><i style="background:#3ed6a5"></i>Jin</span>
+      <span class="agent-tag" style="left:66%;top:38%"><i style="background:#f2b84b"></i>Pantau</span>
+
+      <button class="room-btn" style="left:27%;top:44%" data-desk="shorts" aria-pressed="true"><span class="dot dot-run pulse"></span>STUDIO SHORTS</button>
+      <button class="room-btn" style="left:48%;top:56%" data-desk="tidur" aria-pressed="false"><span class="dot dot-run pulse"></span>VIDEO PANJANG</button>
+      <button class="room-btn" style="left:70%;top:48%" data-desk="makefun" aria-pressed="false"><span class="dot dot-wait"></span>MAKE.FUN &amp; BOUNTY</button>
+      <button class="room-btn" style="left:40%;top:74%" data-desk="rt" aria-pressed="false"><span class="dot dot-watch"></span>KEUANGAN RT</button>
+      <button class="room-btn" style="left:70%;top:70%" data-desk="pantau" aria-pressed="false"><span class="dot dot-watch"></span>PANTAU</button>
+      <button class="room-btn" style="left:79%;top:30%" data-desk="toko" aria-pressed="false"><span class="dot dot-wait"></span>KANTIN &amp; TOKO</button>
+      <button class="room-btn" style="left:55%;top:86%" data-desk="rapat" aria-pressed="false"><span class="dot dot-wait"></span>MEJA KAMU · 2</button>
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <section class="detail" aria-live="polite">
+    <h2 id="dTitle">Studio Shorts — <em>@thvn96</em></h2>
+    <p id="dBody">Jadwal 3× sehari: 08.30 / 13.30 / 16.30 WIB. Hari ini lengkap tiga-tiganya: pagi “Kenapa Ketawa Itu Menular?” (71 detik), sore “Kenapa Hidung Kamu Mampet Sebelah Bergantian?” (71 detik) — hidung ganti shift tiap ±2 jam, malam “Tahan Napas di Air Dingin Kok Lebih Gampang?” (55,7 detik) soal refleks menyelam. Reel-nya juga tayang di Page Warga62.</p>
+    <div class="meta" id="dMeta">
+      <span class="pill run">● Sedang berjalan</span>
+      <span class="pill">Pagi ✓ tayang</span>
+      <span class="pill">Sore ✓ tayang</span>
+      <span class="pill">Malam ✓ tayang</span>
+      <span class="pill">Suara: Marisol · aku/kamu</span>
+    </div>
+  </section>
+
+  <div class="legend" aria-label="Legenda status">
+    <span><i style="background:#3ed6a5"></i>Sedang berjalan · 2</span>
+    <span><i style="background:#f2b84b"></i>Menunggu hasil · 2</span>
+    <span><i style="background:#c9bda6"></i>Daftar pantau · 2</span>
+  </div>
+
+  <!-- HIGHLIGHT -->
+  <section class="highlight" aria-label="Sorotan hari ini">
+    <div class="kicker">Make.fun hari ini — nilai bounty yang lagi dikejar</div>
+    <div class="big-money">$545 <small>dari 4 submit hari ini</small></div>
+    <div class="bar" role="img" aria-label="Kuota submit hari ini 4 dari 5"><i style="width:80%"></i></div>
+    <p>Kuota submit: <b>4 dari 5</b> — sisa <b>1 slot</b> lagi hari ini. Terbaru: <b>Tiny-checkers $250</b> berhasil ke-submit dan lolos cek server.</p>
+    <p>Lullock sudah diverifikasi: rank kita <b>718 dari 2.890</b> — bukan pemenang, tidak ada hadiah, tidak ada yang perlu dilakukan lagi.</p>
+    <p>Meja menunggu kamu: <span class="zero">2</span> — (1) bayar biaya submit word-counter <b>$0,40</b> buat hadiah <b>$8,40</b>, atau skip? (2) Shorts malam 2 Des yang dobel topiknya — “Kenapa Telinga Kamu Berdenging Tiba-Tiba?” diganti “Kenapa Kamu Nggak Bisa Geliin Diri Sendiri?”, atau tetap?</p>
+  </section>
+
+  <h2 class="section-title">Semua meja di kantor</h2>
+  <p class="section-sub">Ketuk kartunya — detailnya muncul di panel kantor di atas.</p>
+
+  <div class="grid">
+    <button class="desk" data-desk="shorts">
+      <div class="d-top"><div><h3>Studio Shorts</h3><div class="who">@thvn96 · Warga62</div></div><span class="status run">JALAN</span></div>
+      <p>Hari ini lengkap 3/3: pagi ketawa menular <span class="num">71 dtk</span>, sore hidung mampet <span class="num">71 dtk</span>, malam tahan napas di air dingin <span class="num">55,7 dtk</span>. Semua tayang + jadi Reel.</p>
+    </button>
+
+    <button class="desk" data-desk="tidur">
+      <div class="d-top"><div><h3>Video Panjang — Tidur</h3><div class="who">“Kenapa Tidur Kita Aneh Banget?” v2</div></div><span class="status run">JALAN</span></div>
+      <p>Render jalan lagi malam ini: <span class="num">12.047 / 19.890 frame</span>. Tetap on track buat besok pagi.</p>
+      <div class="mini-bar"><i style="width:60.6%"></i></div>
+      <p><span class="num">60,6%</span> selesai</p>
+    </button>
+
+    <button class="desk" data-desk="makefun">
+      <div class="d-top"><div><h3>Make.fun &amp; Bounty</h3><div class="who">@jinantatsuya</div></div><span class="status wait">NUNGGU HASIL</span></div>
+      <p><span class="num">4 submit · $545</span> hari ini, kuota <span class="num">4/5</span>. Tiny-checkers <span class="num">$250</span> lolos. Lullock selesai di rank <span class="num">718/2.890</span>.</p>
+      <div class="mini-bar"><i style="width:80%"></i></div>
+      <p>Kuota harian terpakai 80%</p>
+    </button>
+
+    <button class="desk" data-desk="rt">
+      <div class="d-top"><div><h3>Keuangan RT</h3><div class="who">RT 001 Desa Kaler</div></div><span class="status watch">PANTAU</span></div>
+      <p>Perelek <span class="num">Rp1.000</span>/rumah/hari, <span class="num">60 warga</span>. Aplikasi v1.4.8, sinkron Google Sheet otomatis tiap jam. Jasa pembuatan aplikasi di Lynk.id <span class="num">Rp347.000</span> — belum dipromosikan karena PayMe belum aktif.</p>
+    </button>
+
+    <button class="desk" data-desk="pantau">
+      <div class="d-top"><div><h3>Meja Pantau</h3><div class="who">Snake · XE Bounty · NFT</div></div><span class="status watch">PANTAU</span></div>
+      <p>Snake Bed v2 sudah published di Open Arena. XE Bounty ronde 4 menunggu triage. Pantauan tawaran NFT jalan tiap pagi — diam kalau tidak ada perubahan.</p>
+    </button>
+
+    <button class="desk" data-desk="toko">
+      <div class="d-top"><div><h3>Kantin &amp; Toko</h3><div class="who">ESTISIX · Channel lain</div></div><span class="status wait">NUNGGU HASIL</span></div>
+      <p>Toco ESTISIX live: Kemeja Tartan <span class="num">Rp152.000</span> dan Blouse 4 Motif <span class="num">Rp117.000</span>, boost gratis tiap jam. GamezRoast, Nah!, zuperkidz &amp; Hahahihi standby di ruangan ini.</p>
+    </button>
+
+    <button class="desk" data-desk="rapat">
+      <div class="d-top"><div><h3>Meja Kamu</h3><div class="who">Ruang rapat</div></div><span class="status wait">NUNGGU KAMU · 2</span></div>
+      <p><span class="num">2</span> keputusan menunggu: biaya submit word-counter <span class="num">$0,40</span> (hadiah $8,40), dan ganti topik Shorts malam 2 Des dari telinga berdenging ke geli. Printer 3D juga parkir di pojok — Z-nya keras, tes berikutnya dari layar printer.</p>
+    </button>
+  </div>
+
+  <h2 class="section-title">Log hari ini</h2>
+  <p class="section-sub">Yang benar-benar terjadi, sesuai urutan masuknya.</p>
+  <div class="log">
+    <ul>
+      <li><div class="row"><time>PAGI</time><p>Shorts pagi jadi — “Kenapa Ketawa Itu Menular?”, 71 detik. <span>Reel-nya tayang di Warga62.</span></p></div></li>
+      <li><div class="row"><time>SIANG</time><p>Make.fun: Tiny-checkers $250 ke-submit, total 4 submit senilai $545. <span>Kuota 4/5, sisa 1 slot. Lullock terverifikasi rank 718/2.890 — bukan pemenang.</span></p></div></li>
+      <li><div class="row"><time>SORE</time><p>Shorts sore jadi — “Kenapa Hidung Kamu Mampet Sebelah Bergantian?”, 71 detik. <span>Reel Warga62 tayang, caption YouTube dikirim sebagai file .txt.</span></p></div></li>
+      <li><div class="row"><time>MALAM</time><p>Shorts malam jadi — “Tahan Napas di Air Dingin Kok Lebih Gampang? Ini Rahasianya!”, 55,7 detik. <span>Cerita refleks menyelam: jantung direm sampai ±25% lebih lambat.</span></p></div></li>
+      <li><div class="row"><time>MALAM</time><p>Render video panjang tidur dinyalakan lagi: 12.047 dari 19.890 frame. <span>On track selesai besok pagi.</span></p></div></li>
+    </ul>
+  </div>
+
+  <footer>
+    <b>Terakhir diperiksa: Selasa, 1 Des 2026, 20.14 WIB</b> — Shorts sore &amp; malam terverifikasi jadi dan tayang, render tidur terverifikasi di 12.047 frame, make.fun terverifikasi 4 submit ($545) dengan Lullock selesai di rank 718. Halaman ini potret saat dibuat; angka baru masuk lewat rebuild berikutnya, bukan tarikan live.
+  </footer>
+</div>
+
+<script>
+  var DESKS = {
+    shorts: {
+      title: 'Studio Shorts — <em>@thvn96</em>',
+      body: 'Jadwal 3× sehari: 08.30 / 13.30 / 16.30 WIB. Hari ini lengkap tiga-tiganya: pagi “Kenapa Ketawa Itu Menular?” (71 detik), sore “Kenapa Hidung Kamu Mampet Sebelah Bergantian?” (71 detik) — hidung ganti shift tiap ±2 jam, malam “Tahan Napas di Air Dingin Kok Lebih Gampang?” (55,7 detik) soal refleks menyelam. Reel-nya juga tayang di Page Warga62.',
+      meta: [['run','● Sedang berjalan'],['','Pagi ✓ tayang'],['','Sore ✓ tayang'],['','Malam ✓ tayang'],['','Suara: Marisol · aku/kamu']]
+    },
+    tidur: {
+      title: 'Video Panjang — <em>Kenapa Tidur Kita Aneh Banget? v2</em>',
+      body: 'Render v2 jalan lagi malam ini di 12.047 dari 19.890 frame (60,6%). Narasi direkam ulang bersih, align 0,9958, 38/38 stills lulus. Aturannya: render panjang cuma jalan malam, habis Shorts malam terkirim — pagi dan sore khusus Shorts.',
+      meta: [['run','● Sedang berjalan'],['','12.047 / 19.890 frame'],['','Target: besok pagi'],['','EQ suara: versi B (disetujui)']]
+    },
+    makefun: {
+      title: 'Make.fun & Bounty — <em>@jinantatsuya</em>',
+      body: 'Hari ini 4 submit senilai total $545, kuota 4 dari 5 — sisa 1 slot. Tiny-checkers $250 berhasil ke-submit dan lolos cek server. Lullock sudah diverifikasi: rank 718 dari 2.890, jadi bukan pemenang dan tidak ada hadiah. Aturan kantor: bounty baru langsung digas, jangan klaim hadiah tanpa izin kamu.',
+      meta: [['wait','● Menunggu hasil'],['','4 submit · $545'],['','Kuota 4/5'],['','Lullock: selesai, rank 718']]
+    },
+    rt: {
+      title: 'Keuangan RT — <em>RT 001 Desa Kaler</em>',
+      body: 'Perelek Rp1.000 per rumah per hari, 60 warga, foto kwitansi, data tampil spreadsheet dan sinkron otomatis ke Google Sheet tiap jam. Dua aplikasi: warga “Desa Kaler 01” dan pengelola “Admin Deskal 01”, versi terkini v1.4.8+14. Listing jasa di Lynk.id Rp347.000 sudah live, tapi belum dipromosikan — akun PayMe belum terverifikasi.',
+      meta: [['watch','● Daftar pantau'],['','60 warga'],['','Perelek Rp1.000/hari'],['','PayMe: belum aktif']]
+    },
+    pantau: {
+      title: 'Meja Pantau — <em>Snake · XE · NFT</em>',
+      body: 'Snake Bed v2 sudah published di Open Arena (flood-fill safety + disiplin head-to-head); v3 ditolak karena lebih sering mati sendiri. XE Bounty ronde 4: 7 tiket baru, klaim total 38.150 XE, semua menunggu triage. Pantauan tawaran NFT jalan tiap pagi dan hanya bunyi kalau ada tawaran baru atau status listing berubah.',
+      meta: [['watch','● Daftar pantau'],['','Snake Bed v2: published'],['','XE ronde 4: menunggu triage'],['','NFT watch: harian']]
+    },
+    toko: {
+      title: 'Kantin & Toko — <em>ESTISIX + channel lain</em>',
+      body: 'Toko Toco ESTISIX (Tasikmalaya) live: Kemeja Tartan Kancing Samping Wanita Rp152.000 dan Blouse Kerah Ruffle 4 Motif Rp117.000 (8 varian M/XL), boost gratis tiap 60 menit. Di ruangan yang sama: GamezRoast (clipping semua game), Nah! (cerita Andi), zuperkidz (dongeng Minoin), dan Hahahihi (komedi) — standby menunggu giliran produksi.',
+      meta: [['wait','● Menunggu hasil'],['','Tartan Rp152.000'],['','Blouse Rp117.000 · 4 motif'],['','Boost: tiap 60 menit']]
+    },
+    rapat: {
+      title: 'Meja Kamu — <em>2 keputusan menunggu</em>',
+      body: 'Ada 2 hal yang cuma bisa jalan kalau kamu putuskan: (1) word-counter di make.fun — bayar biaya submit $0,40 buat memperebutkan hadiah $8,40, atau skip? Sudah dijelaskan, belum diputuskan. (2) Shorts malam 2 Des topiknya dobel — “Kenapa Telinga Kamu Berdenging Tiba-Tiba?” diganti “Kenapa Kamu Nggak Bisa Geliin Diri Sendiri?”, atau tetap? Belum dijawab. Di pojok ruangan juga parkir printer 3D Bambu A1 mini yang Z-nya masih keras; tes berikutnya gerakkan Z dari layar (Control → Move → Z+).',
+      meta: [['wait','● Menunggu kamu: 2'],['','Word-counter: $0,40 / $8,40'],['','Shorts 2 Des: telinga → geli?'],['','Printer 3D: menunggu tes Z']]
+    }
+  };
+
+  function selectDesk(key){
+    var d = DESKS[key]; if(!d) return;
+    document.getElementById('dTitle').innerHTML = d.title;
+    document.getElementById('dBody').textContent = d.body;
+    var meta = document.getElementById('dMeta');
+    meta.innerHTML = '';
+    d.meta.forEach(function(m){
+      var s = document.createElement('span');
+      s.className = 'pill' + (m[0] ? ' ' + m[0] : '');
+      s.textContent = m[1];
+      meta.appendChild(s);
+    });
+    document.querySelectorAll('[data-desk]').forEach(function(el){
+      if(el.classList.contains('room-btn')){
+        el.setAttribute('aria-pressed', el.getAttribute('data-desk') === key ? 'true' : 'false');
+      }
+    });
+  }
+  document.querySelectorAll('[data-desk]').forEach(function(el){
+    el.addEventListener('click', function(){
+      selectDesk(el.getAttribute('data-desk'));
+      if(el.classList.contains('desk')){
+        var det = document.querySelector('.detail');
+        if(det) det.scrollIntoView({behavior:'smooth', block:'nearest'});
+      }
+    });
+  });
+</script>
+</body>
+</html>
