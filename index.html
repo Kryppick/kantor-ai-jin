@@ -153,9 +153,121 @@
   .tdots i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--amber);margin-right:3px;animation:tblink 1.2s infinite}
   .tdots i:nth-child(2){animation-delay:.2s}.tdots i:nth-child(3){animation-delay:.4s}
   @keyframes tblink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  /* ===== RUANGAN KANTOR BERANIMASI ===== */
+  .office-room{margin-top:14px;border:2px solid var(--line);background:#fff6d8;color:#141310;overflow:hidden;position:relative}
+  .room-top{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#141310;color:#fff6d8;padding:8px 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .room-top .live{display:inline-flex;align-items:center;gap:7px}
+  .room-top .live i{width:9px;height:9px;border-radius:50%;background:#ff4b33;display:inline-block;animation:pulse 1.2s infinite}
+  .room-top .rclock{opacity:.9}
+  .room-wall{position:relative;padding:14px 12px 0;background:linear-gradient(#fff6d8 0 68%,#f3d98b 68% 69%,#e8c874 69% 100%)}
+  /* jendela + papan tulis + jam dinding */
+  .wall-row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .window{flex:none;width:104px;height:64px;border:3px solid #141310;background:#bfe6ff;position:relative;overflow:hidden}
+  .window::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 45%,transparent 60%);animation:shine 5s ease-in-out infinite}
+  .window::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#141310;box-shadow:0 22px 0 #141310}
+  .window .sun{position:absolute;width:18px;height:18px;border-radius:50%;background:#ffd21f;border:2px solid #141310;top:7px;left:10px;animation:bob 3s ease-in-out infinite}
+  .window .cloud{position:absolute;width:30px;height:10px;border-radius:999px;background:#fff;border:2px solid #141310;top:16px;right:-8px;animation:drift 7s linear infinite alternate}
+  .board{flex:1;min-width:120px;border:3px solid #141310;background:#fff;padding:8px 10px;min-height:64px}
+  .board b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em}
+  .board .scribble{height:7px;background:#141310;opacity:.85;margin-top:7px;animation:scrib 2.8s ease-in-out infinite alternate;transform-origin:left}
+  .board .scribble.s2{width:72%;animation-delay:.4s}.board .scribble.s3{width:48%;background:#cf2a18;animation-delay:.8s}
+  .wallclock{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid #141310;background:#fff;position:relative}
+  .wallclock::before,.wallclock::after{content:"";position:absolute;left:50%;bottom:50%;background:#141310;transform-origin:bottom center;border-radius:99px}
+  .wallclock::before{width:4px;height:16px;margin-left:-2px;animation:spin 12s linear infinite}
+  .wallclock::after{width:3px;height:22px;margin-left:-1.5px;background:#cf2a18;animation:spin 2.5s linear infinite}
+  .wallclock i{position:absolute;inset:24px;background:#141310;border-radius:50%;z-index:2}
+  .fan{position:absolute;top:86px;left:50%;margin-left:-26px;width:52px;height:14px;z-index:3}
+  .fan i{display:block;width:52px;height:12px;border:2.5px solid #141310;border-radius:50%;background:#fff;animation:spin .7s linear infinite}
+  /* lantai + meja */
+  .room-floor{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:30px 10px 52px;position:relative}
+  .desk-unit{position:relative;text-align:center;padding-top:20px}
+  .bubble{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:#141310;color:#fff;font-family:"IBM Plex Mono",monospace;font-size:9.5px;font-weight:700;padding:3px 7px;white-space:nowrap;animation:bubblePop 2.6s ease-in-out infinite;z-index:5}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-top-color:#141310;border-bottom:0}
+  .desk-unit:nth-child(2) .bubble{animation-delay:.6s;background:#0d7a4a}
+  .desk-unit:nth-child(2) .bubble::after{border-top-color:#0d7a4a}
+  .desk-unit:nth-child(3) .bubble{animation-delay:1.2s;background:#9a6a00}
+  .desk-unit:nth-child(3) .bubble::after{border-top-color:#9a6a00}
+  .desk-unit:nth-child(4) .bubble{animation-delay:1.8s;background:#cf2a18}
+  .desk-unit:nth-child(4) .bubble::after{border-top-color:#cf2a18}
+  .person{width:76px;height:86px;margin:0 auto;position:relative;animation:bob 1.8s ease-in-out infinite}
+  .desk-unit:nth-child(2) .person{animation-duration:2.3s;animation-delay:.3s}
+  .desk-unit:nth-child(3) .person{animation-duration:1.5s;animation-delay:.6s}
+  .desk-unit:nth-child(4) .person{animation-duration:2s;animation-delay:.9s}
+  .p-head{width:32px;height:32px;border:3px solid #141310;border-radius:50%;background:#f6c48b;margin:0 auto;position:relative;z-index:3;animation:headTilt 2.4s ease-in-out infinite}
+  .p-head::before{content:"";position:absolute;top:-3px;left:-3px;right:-3px;height:13px;border-radius:16px 16px 4px 4px;background:#141310}
+  .p-head::after{content:"• •";position:absolute;top:12px;left:0;right:0;font-size:9px;letter-spacing:5px;text-align:center;font-weight:900}
+  .desk-unit:nth-child(2) .p-head::before{background:#0d7a4a}
+  .desk-unit:nth-child(3) .p-head::before{background:#7a4b12}
+  .desk-unit:nth-child(4) .p-head::before{background:#cf2a18}
+  .p-body{width:46px;height:36px;border:3px solid #141310;border-radius:12px 12px 0 0;background:#2f6fde;margin:-3px auto 0;position:relative;z-index:2}
+  .desk-unit:nth-child(2) .p-body{background:#0d7a4a}
+  .desk-unit:nth-child(3) .p-body{background:#e9a400}
+  .desk-unit:nth-child(4) .p-body{background:#cf2a18}
+  .p-arm{position:absolute;top:8px;width:26px;height:9px;border:2.5px solid #141310;border-radius:99px;background:#f6c48b;z-index:4}
+  .p-arm.l{left:-20px;transform-origin:right center;animation:typeL .22s ease-in-out infinite alternate}
+  .p-arm.r{right:-20px;transform-origin:left center;animation:typeR .22s ease-in-out infinite alternate-reverse}
+  .desk-unit:nth-child(3) .p-arm{animation-duration:.5s}
+  .monitor{width:86px;height:56px;border:3px solid #141310;background:#17202b;margin:-8px auto 0;position:relative;z-index:4;box-shadow:4px 4px 0 #141310}
+  .monitor::after{content:"";position:absolute;left:50%;bottom:-13px;width:5px;height:10px;background:#141310;transform:translateX(-50%)}
+  .screen{position:absolute;inset:5px;background:#dfffe9;overflow:hidden;text-align:left;padding:4px}
+  .screen i{display:block;height:5px;background:#0d7a4a;margin-bottom:4px;animation:codeLine 1.6s ease-in-out infinite alternate;transform-origin:left}
+  .screen i:nth-child(2){width:70%;animation-delay:.2s}.screen i:nth-child(3){width:85%;background:#141310;animation-delay:.4s}.screen i:nth-child(4){width:55%;background:#cf2a18;animation-delay:.6s}
+  .screen.blue{background:#dbeafe}.screen.blue i{background:#2f6fde}
+  .screen.amber{background:#fff0bf}.screen.amber i{background:#9a6a00}
+  .screen i.renderline{animation:none;height:8px!important;background:#e5e5e5!important;border:1.5px solid #141310;padding:0}
+  .renderline b{display:block;height:100%;width:60.6%;background:repeating-linear-gradient(45deg,#0d7a4a 0 6px,#7ee2ae 6px 12px);animation:slide 1s linear infinite;background-size:17px 100%}
+  .desk{height:14px;border:3px solid #141310;background:#b7792f;margin:12px auto 0;max-width:112px;position:relative;z-index:3}
+  .desk::before{content:"";position:absolute;left:14px;top:-9px;width:52px;height:7px;border:2px solid #141310;background:#fff;animation:keys .3s steps(2) infinite alternate}
+  .nameplate{margin-top:9px;font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.05em}
+  .nameplate span{display:block;font-weight:600;color:#5d5335;font-size:9.5px;margin-top:1px}
+  .coffee{position:absolute;right:2px;bottom:38px;width:14px;height:16px;border:2.5px solid #141310;background:#fff;z-index:5}
+  .coffee::before,.coffee::after{content:"";position:absolute;left:3px;width:5px;height:10px;border:2px solid #8a8378;border-bottom:0;border-radius:99px 99px 0 0;top:-13px;opacity:0;animation:steam 1.8s ease-in infinite}
+  .coffee::after{left:7px;animation-delay:.7s}
+  /* orang jalan mondar-mandir */
+  .walkway{position:absolute;left:0;right:0;bottom:0;height:44px;border-top:2px dashed rgba(20,19,16,.35);background:rgba(255,255,255,.28);overflow:hidden}
+  .walker{position:absolute;bottom:4px;left:-50px;width:38px;height:42px;animation:walkPath 15s linear infinite;z-index:6}
+  .walker.w2{animation-duration:19s;animation-delay:6s;animation-direction:reverse}
+  .walker .w-head{width:17px;height:17px;border:2.5px solid #141310;border-radius:50%;background:#f6c48b;margin:0 auto;position:relative;z-index:2}
+  .walker .w-head::before{content:"";position:absolute;top:-3px;left:-3px;right:-3px;height:7px;border-radius:99px;background:#141310}
+  .walker .w-body{width:20px;height:16px;border:2.5px solid #141310;background:#fff;margin:-2px auto 0;position:relative;z-index:1}
+  .walker .w-body::after{content:"▤";position:absolute;right:-13px;top:1px;font-size:12px;color:#141310}
+  .walker .leg{position:absolute;bottom:0;width:6px;height:12px;background:#141310;border-radius:0 0 4px 4px;transform-origin:top center}
+  .walker .leg.l{left:10px;animation:legSwing .36s ease-in-out infinite alternate}
+  .walker .leg.r{right:10px;animation:legSwing .36s ease-in-out infinite alternate-reverse}
+  .walker .w-bob{animation:bob .36s ease-in-out infinite alternate}
+  .printer{position:absolute;right:10px;bottom:48px;width:46px;height:26px;border:3px solid #141310;background:#fff;z-index:4}
+  .printer::before{content:"";position:absolute;left:8px;right:8px;top:-12px;height:14px;border:2.5px solid #141310;background:#fff;animation:paperOut 2.4s ease-in-out infinite}
+  .printer::after{content:"";position:absolute;right:5px;top:4px;width:6px;height:6px;border-radius:50%;background:#0d7a4a;animation:tblink 1s infinite}
+  .plant{position:absolute;left:10px;bottom:48px;width:26px;height:34px;z-index:4}
+  .plant::before{content:"";position:absolute;bottom:0;left:4px;width:18px;height:13px;background:#cf2a18;border:2.5px solid #141310}
+  .plant i{position:absolute;bottom:11px;left:11px;width:5px;height:20px;background:#0d7a4a;border-radius:99px;transform-origin:bottom;animation:sway 2.2s ease-in-out infinite alternate}
+  .plant i:nth-child(2){transform:rotate(-28deg);animation-delay:.3s}.plant i:nth-child(3){transform:rotate(28deg);animation-delay:.6s}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+  @keyframes headTilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @keyframes typeL{from{transform:rotate(8deg)}to{transform:rotate(-16deg)}}
+  @keyframes typeR{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
+  @keyframes codeLine{from{transform:scaleX(.55);opacity:.55}to{transform:scaleX(1);opacity:1}}
+  @keyframes bubblePop{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-4px) scale(1.06)}}
+  @keyframes keys{from{transform:translateY(0)}to{transform:translateY(1.5px)}}
+  @keyframes steam{0%{transform:translateY(3px) scaleY(.6);opacity:0}35%{opacity:.9}100%{transform:translateY(-6px) scaleY(1.15);opacity:0}}
+  @keyframes walkPath{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 40px))}}
+  @media(min-width:700px){@keyframes walkPath{from{transform:translateX(0)}to{transform:translateX(880px)}}}
+  @keyframes legSwing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+  @keyframes shine{0%,55%{transform:translateX(-90px)}85%,100%{transform:translateX(130px)}}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-22px)}}
+  @keyframes scrib{from{transform:scaleX(.82)}to{transform:scaleX(1)}}
+  @keyframes paperOut{0%,100%{transform:translateY(3px)}50%{transform:translateY(-2px)}}
+  @keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  @media(max-width:640px){
+    .room-floor{grid-template-columns:repeat(2,1fr);padding-bottom:56px}
+    .window{display:none}.board{min-height:56px}
+    .printer{display:none}
+  }
   @media (prefers-reduced-motion: reduce){
     .dot.run,.dot.wait,.workbar i,.tdots i{animation:none}
     .feed p{transition:none}
+    .office-room *{animation:none!important}
   }
 
   /* widget */
@@ -208,6 +320,61 @@
   <!-- LANTAI KANTOR — AKTIVITAS KARYAWAN -->
   <section class="floor" aria-label="Aktivitas karyawan">
     <div class="sec-head"><h2>Aktivitas karyawan</h2><span>lantai kantor · per 20.14 WIB</span></div>
+
+    <!-- RUANGAN KANTOR HIDUP -->
+    <div class="office-room" role="img" aria-label="Animasi ruangan kantor: empat karyawan mengetik dan bekerja di meja masing-masing, satu orang mondar-mandir membawa berkas, mesin render berjalan, printer mencetak, dan kursi bos masih kosong">
+      <div class="room-top"><span class="live"><i></i> Ruangan kantor — lagi pada kerja</span><span class="rclock">20.14 WIB · shift malam</span></div>
+      <div class="room-wall">
+        <div class="wall-row">
+          <div class="window" aria-hidden="true"><span class="sun"></span><span class="cloud"></span></div>
+          <div class="board" aria-hidden="true"><b>TARGET MALAM INI</b><div class="scribble"></div><div class="scribble s2"></div><div class="scribble s3"></div></div>
+          <div class="wallclock" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="fan" aria-hidden="true"><i></i></div>
+
+        <div class="room-floor">
+          <div class="desk-unit">
+            <div class="bubble">edit… kirim… ✓</div>
+            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
+            <div class="monitor"><div class="screen blue"><i></i><i></i><i></i><i></i></div></div>
+            <div class="desk"></div><div class="coffee" aria-hidden="true"></div>
+            <div class="nameplate">01 · STUDIO SHORTS<span>3/3 tayang — lagi siapin besok</span></div>
+          </div>
+
+          <div class="desk-unit">
+            <div class="bubble">rendering 60,6%</div>
+            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
+            <div class="monitor"><div class="screen"><i class="renderline"><b></b></i><i></i><i></i><i></i></div></div>
+            <div class="desk"></div>
+            <div class="nameplate">02 · MESIN RENDER<span>12.047 / 19.890 frame — lembur</span></div>
+          </div>
+
+          <div class="desk-unit">
+            <div class="bubble">patroli bounty…</div>
+            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
+            <div class="monitor"><div class="screen amber"><i></i><i></i><i></i><i></i></div></div>
+            <div class="desk"></div><div class="coffee" aria-hidden="true"></div>
+            <div class="nameplate">03 · MEJA BOUNTY<span>tiap 10 mnt — 4 submit nunggu</span></div>
+          </div>
+
+          <div class="desk-unit">
+            <div class="bubble">boost toko! ↑</div>
+            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
+            <div class="monitor"><div class="screen blue"><i></i><i></i><i></i><i></i></div></div>
+            <div class="desk"></div>
+            <div class="nameplate">04 · TOKO ESTISIX<span>boost tiap 60 mnt</span></div>
+          </div>
+
+          <div class="plant" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="printer" aria-hidden="true"></div>
+
+          <div class="walkway" aria-hidden="true">
+            <div class="walker"><div class="w-bob"><div class="w-head"></div><div class="w-body"></div></div><span class="leg l"></span><span class="leg r"></span></div>
+            <div class="walker w2"><div class="w-bob"><div class="w-head"></div><div class="w-body"></div></div><span class="leg l"></span><span class="leg r"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="feed" aria-label="Papan aktivitas kantor">
       <span class="flabel">Papan aktivitas</span>
