@@ -270,6 +270,24 @@
     .office-room *{animation:none!important}
   }
 
+  /* ===== RUANGAN ISOMETRIK — karyawan bernama, pada kerja ===== */
+  .office-room{margin-top:14px;border:2px solid var(--line);background:#ffedcb;color:#22301f;overflow:hidden}
+  .iso{display:block;width:100%;height:auto}
+  .iso text{font-family:"IBM Plex Mono",monospace}
+  .iso .ahead{transform-box:fill-box;transform-origin:50% 100%;animation:isoHead 2.2s ease-in-out infinite alternate}
+  .iso .arm{transform-box:fill-box;transform-origin:50% 0;animation:isoArm .26s ease-in-out infinite alternate}
+  .iso .cl{transform-box:fill-box;transform-origin:0 50%;animation:isoCode 1.5s ease-in-out infinite alternate}
+  .iso .bub{transform-box:fill-box;transform-origin:50% 100%;animation:isoBub 2.8s ease-in-out infinite}
+  .iso .steam{animation:isoSteam 1.9s ease-in infinite}
+  .iso .leg{transform-box:fill-box;transform-origin:50% 0;animation:isoLeg .3s ease-in-out infinite alternate}
+  .iso .wbob{animation:isoBob .3s ease-in-out infinite alternate}
+  @keyframes isoHead{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+  @keyframes isoArm{from{transform:rotate(5deg)}to{transform:rotate(-9deg)}}
+  @keyframes isoCode{from{transform:scaleX(.45);opacity:.5}to{transform:scaleX(1);opacity:1}}
+  @keyframes isoBub{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes isoSteam{0%{transform:translateY(2px);opacity:0}35%{opacity:.85}100%{transform:translateY(-5px);opacity:0}}
+  @keyframes isoLeg{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+  @keyframes isoBob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
   /* widget */
   .widget{display:none}
   html[data-hatch-view="widget"] .app{display:none}
@@ -321,71 +339,335 @@
   <section class="floor" aria-label="Aktivitas karyawan">
     <div class="sec-head"><h2>Aktivitas karyawan</h2><span>lantai kantor · per 20.14 WIB</span></div>
 
-    <!-- RUANGAN KANTOR HIDUP -->
-    <div class="office-room" role="img" aria-label="Animasi ruangan kantor: empat karyawan mengetik dan bekerja di meja masing-masing, satu orang mondar-mandir membawa berkas, mesin render berjalan, printer mencetak, dan kursi bos masih kosong">
+    <!-- RUANGAN KANTOR ISOMETRIK — karyawan bernama, lagi pada kerja -->
+    <div class="office-room">
       <div class="room-top"><span class="live"><i></i> Ruangan kantor — lagi pada kerja</span><span class="rclock">20.14 WIB · shift malam</span></div>
-      <div class="room-wall">
-        <div class="wall-row">
-          <div class="window" aria-hidden="true"><span class="sun"></span><span class="cloud"></span></div>
-          <div class="board" aria-hidden="true"><b>TARGET MALAM INI</b><div class="scribble"></div><div class="scribble s2"></div><div class="scribble s3"></div></div>
-          <div class="wallclock" aria-hidden="true"><i></i></div>
-        </div>
-        <div class="fan" aria-hidden="true"><i></i></div>
+      <svg class="iso" id="isoSvg" viewBox="0 0 760 600" role="img" aria-label="Denah kantor isometrik: dua belas karyawan bernama bekerja di zona Produksi Video, Arena dan Konten, Pasar dan Bounty, Kompetisi Kode, Pantau, Kantin, dan Rapat. Sembilan orang mengetik di meja masing-masing, Gilang dan Maya mondar-mandir mengantar berkas dan paket antar-meja, Rani memimpin rapat, dan satu kursi bertanda Kursi Kamu masih kosong.">
+        <rect x="0" y="0" width="760" height="600" fill="#ffedcb"/>
+        <!-- dinding -->
+        <polygon points="30,290 380,110 380,26 30,206" fill="#ffe0a6" stroke="#22301f" stroke-width="2.5"/>
+        <polygon points="380,110 730,290 730,206 380,26" fill="#ffd18c" stroke="#22301f" stroke-width="2.5"/>
+        <!-- jendela di dinding kiri -->
+        <polygon points="232,148 296,115 296,155 232,188" fill="#bfe3ff" stroke="#22301f" stroke-width="2.2"/>
+        <line x1="264" y1="131" x2="264" y2="171" stroke="#22301f" stroke-width="2"/>
+        <line x1="232" y1="168" x2="296" y2="135" stroke="#22301f" stroke-width="2"/>
+        <circle cx="250" cy="146" r="7" fill="#ffd21f" stroke="#22301f" stroke-width="1.8"/>
+        <ellipse cx="280" cy="150" rx="9" ry="4" fill="#ffffff" stroke="#22301f" stroke-width="1.5"/>
+        <!-- poster di dinding kiri -->
+        <polygon points="58,196 116,166 116,208 58,238" fill="#d96f4e" stroke="#22301f" stroke-width="2.2"/>
+        <circle cx="87" cy="202" r="10" fill="#ffd21f" stroke="#22301f" stroke-width="1.8"/>
+        <line x1="66" y1="226" x2="108" y2="204" stroke="#ffffff" stroke-width="2.5"/>
+        <!-- papan grafik di dinding kanan -->
+        <polygon points="428,78 556,142 556,208 428,144" fill="#fffdf5" stroke="#22301f" stroke-width="2.2"/>
+        <polyline points="444,122 478,106 508,126 540,110" fill="none" stroke="#0e7c66" stroke-width="3"/>
+        <polygon points="452,158 464,164 464,138 452,132" fill="#e9a400"/>
+        <polygon points="480,166 492,172 492,140 480,134" fill="#e4572e"/>
+        <polygon points="508,174 520,180 520,152 508,146" fill="#0e7c66"/>
+        <!-- jam dinding -->
+        <circle cx="595" cy="178" r="16" fill="#ffffff" stroke="#22301f" stroke-width="2.5"/>
+        <line x1="595" y1="178" x2="595" y2="168" stroke="#22301f" stroke-width="3" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0 595 178" to="360 595 178" dur="360s" repeatCount="indefinite"/>
+        </line>
+        <line x1="595" y1="178" x2="604" y2="182" stroke="#cf2a18" stroke-width="2.5" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate" from="0 595 178" to="360 595 178" dur="30s" repeatCount="indefinite"/>
+        </line>
+        <!-- label zona di dinding -->
+        <g transform="translate(128,150)"><rect x="-102" y="-13" width="204" height="26" rx="13" fill="#1d5c43" stroke="#123c2b" stroke-width="1.5"/><circle cx="-88" cy="0" r="4.5" fill="#f2b134"/><text x="8" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1" fill="#fdf6df">PRODUKSI VIDEO (FLOW)</text></g>
+        <g transform="translate(372,60)"><rect x="-75" y="-13" width="150" height="26" rx="13" fill="#1d5c43" stroke="#123c2b" stroke-width="1.5"/><circle cx="-61" cy="0" r="4.5" fill="#f2b134"/><text x="7" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1" fill="#fdf6df">ARENA &amp; KONTEN</text></g>
+        <g transform="translate(520,112)"><rect x="-74" y="-13" width="148" height="26" rx="13" fill="#1d5c43" stroke="#123c2b" stroke-width="1.5"/><circle cx="-60" cy="0" r="4.5" fill="#f2b134"/><text x="7" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1" fill="#fdf6df">PASAR &amp; BOUNTY</text></g>
+        <g transform="translate(655,205)"><rect x="-43" y="-13" width="86" height="26" rx="13" fill="#1d5c43" stroke="#123c2b" stroke-width="1.5"/><circle cx="-29" cy="0" r="4.5" fill="#f2b134"/><text x="7" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1" fill="#fdf6df">KANTIN</text></g>
+        <g transform="translate(618,200)"><rect x="-75" y="-13" width="150" height="26" rx="13" fill="#1d5c43" stroke="#123c2b" stroke-width="1.5"/><circle cx="-61" cy="0" r="4.5" fill="#f2b134"/><text x="7" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1" fill="#fdf6df">KOMPETISI KODE</text></g>
+        <!-- lantai -->
+        <polygon points="380,110 730,290 380,470 30,290" fill="#f2b183" stroke="#22301f" stroke-width="2.5"/>
+        <g stroke="#e59a5f" stroke-width="1.5" opacity="0.6">
+          <line x1="118" y1="245" x2="468" y2="425"/><line x1="205" y1="200" x2="555" y2="380"/><line x1="292" y1="155" x2="642" y2="335"/>
+          <line x1="642" y1="245" x2="292" y2="425"/><line x1="555" y1="200" x2="205" y2="380"/><line x1="468" y1="155" x2="118" y2="335"/>
+        </g>
+        <ellipse cx="395" cy="352" rx="118" ry="34" fill="#d96f4e" opacity="0.4"/>
+        <g transform="translate(88,268)"><rect x="-46" y="-13" width="92" height="26" rx="13" fill="#1d5c43" stroke="#123c2b" stroke-width="1.5"/><circle cx="-32" cy="0" r="4.5" fill="#f2b134"/><text x="7" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1" fill="#fdf6df">PANTAU</text></g>
+        <!-- tanaman -->
+        <g><polygon points="38,294 58,294 54,306 42,306" fill="#cf2a18" stroke="#22301f" stroke-width="1.8"/><path d="M48,294 q-7,-12 -13,-14 M48,294 q0,-14 2,-19 M48,294 q7,-10 13,-12" stroke="#0e7c66" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <g><polygon points="706,292 726,292 722,306 710,306" fill="#cf2a18" stroke="#22301f" stroke-width="1.8"/><path d="M716,292 q-8,-14 -14,-16 M716,292 q0,-16 2,-22 M716,292 q8,-12 14,-14" stroke="#0e7c66" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <!-- KANTIN: konter kopi + meja bundar -->
+        <g>
+          <polygon points="572,240 618,216 664,240 618,264" fill="#ffffff" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="572,240 618,264 618,276 572,252" fill="#e8e2d2" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="618,264 664,240 664,252 618,276" fill="#d8d2c2" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="594,224 612,214 626,222 608,232" fill="#37414a" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="594,224 608,232 608,244 594,236" fill="#4a5560" stroke="#22301f" stroke-width="1.8"/>
+          <rect x="600" y="238" width="6" height="6" fill="#ffffff" stroke="#22301f" stroke-width="1.2"/>
+          <ellipse cx="672" cy="296" rx="30" ry="13" fill="#ffffff" stroke="#22301f" stroke-width="2.2"/>
+          <line x1="672" y1="297" x2="672" y2="311" stroke="#22301f" stroke-width="3"/>
+          <ellipse cx="640" cy="308" rx="11" ry="5" fill="#d96f4e" stroke="#22301f" stroke-width="1.8"/>
+          <ellipse cx="703" cy="304" rx="11" ry="5" fill="#d96f4e" stroke="#22301f" stroke-width="1.8"/>
+        </g>
 
-        <div class="room-floor">
-          <div class="desk-unit">
-            <div class="bubble">edit… kirim… ✓</div>
-            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
-            <div class="monitor"><div class="screen blue"><i></i><i></i><i></i><i></i></div></div>
-            <div class="desk"></div><div class="coffee" aria-hidden="true"></div>
-            <div class="nameplate">01 · STUDIO SHORTS<span>3/3 tayang — lagi siapin besok</span></div>
-          </div>
+        <!-- ===== RAKA — Arena & Konten ===== -->
+        <g>
+          <ellipse cx="255" cy="255" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="238" y="163" width="34" height="31" rx="9" fill="#e9a400" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead"><circle cx="255" cy="149" r="12" fill="#a96f3a" stroke="#22301f" stroke-width="2.2"/><path d="M243,151 a12,12 0 0,1 24,0 Z" fill="#17130f"/><circle cx="251" cy="152" r="1.4" fill="#22301f"/><circle cx="259" cy="152" r="1.4" fill="#22301f"/><path d="M251.5,157 q3.5,3 7,0" stroke="#22301f" stroke-width="1.4" fill="none"/></g>
+          <polygon points="207,215 255,191 303,215 255,239" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="207,215 255,239 255,253 207,229" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="255,239 303,215 303,229 255,253" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="223,201 247,189 247,211 223,223" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <line class="cl" x1="227" y1="203" x2="242" y2="196" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.3s" x1="227" y1="210" x2="244" y2="201" stroke="#ffd21f" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.6s" x1="227" y1="217" x2="240" y2="210" stroke="#ff8a75" stroke-width="2.4"/>
+          <line x1="235" y1="223" x2="235" y2="227" stroke="#22301f" stroke-width="3"/>
+          <polygon points="255,219 273,211 281,216 263,224" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="242" y1="179" x2="248" y2="195" stroke="#e9a400" stroke-width="8" stroke-linecap="round"/><line x1="248" y1="195" x2="253" y2="206" stroke="#a96f3a" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="268" y1="179" x2="263" y2="196" stroke="#e9a400" stroke-width="8" stroke-linecap="round"/><line x1="263" y1="196" x2="266" y2="205" stroke="#a96f3a" stroke-width="5" stroke-linecap="round"/></g>
+          <g transform="translate(255,119)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-17" cy="0" r="4" fill="#e9a400"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Raka</text></g>
+        </g>
 
-          <div class="desk-unit">
-            <div class="bubble">rendering 60,6%</div>
-            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
-            <div class="monitor"><div class="screen"><i class="renderline"><b></b></i><i></i><i></i><i></i></div></div>
-            <div class="desk"></div>
-            <div class="nameplate">02 · MESIN RENDER<span>12.047 / 19.890 frame — lembur</span></div>
-          </div>
+        <!-- ===== BIMA — Pasar & Bounty ===== -->
+        <g>
+          <ellipse cx="450" cy="262" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="433" y="170" width="34" height="31" rx="9" fill="#2f6fde" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:.4s"><circle cx="450" cy="156" r="12" fill="#8a5a2b" stroke="#22301f" stroke-width="2.2"/><path d="M438,158 a12,12 0 0,1 24,0 Z" fill="#17130f"/><circle cx="446" cy="159" r="1.4" fill="#22301f"/><circle cx="454" cy="159" r="1.4" fill="#22301f"/><path d="M446.5,164 q3.5,3 7,0" stroke="#22301f" stroke-width="1.4" fill="none"/></g>
+          <polygon points="402,222 450,198 498,222 450,246" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="402,222 450,246 450,260 402,236" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="450,246 498,222 498,236 450,260" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="418,208 442,196 442,218 418,230" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <line class="cl" x1="422" y1="210" x2="437" y2="203" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.3s" x1="422" y1="217" x2="439" y2="208" stroke="#ffd21f" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.6s" x1="422" y1="224" x2="435" y2="217" stroke="#ff8a75" stroke-width="2.4"/>
+          <line x1="430" y1="230" x2="430" y2="234" stroke="#22301f" stroke-width="3"/>
+          <polygon points="450,226 468,218 476,223 458,231" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="437" y1="186" x2="443" y2="202" stroke="#2f6fde" stroke-width="8" stroke-linecap="round"/><line x1="443" y1="202" x2="448" y2="213" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="463" y1="186" x2="458" y2="203" stroke="#2f6fde" stroke-width="8" stroke-linecap="round"/><line x1="458" y1="203" x2="461" y2="212" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/></g>
+          <rect x="481" y="218" width="8" height="10" rx="2" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <path class="steam" d="M485,214 q2,-4 0,-8" stroke="#9a8f7a" stroke-width="1.6" fill="none"/>
+          <g transform="translate(450,126)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-17" cy="0" r="4" fill="#2f6fde"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Bima</text></g>
+          <g class="bub" transform="translate(390,158)"><rect x="-56" y="-12" width="112" height="24" rx="12" fill="#ffffff" stroke="#22301f" stroke-width="2"/><path d="M-5,11 L5,11 L0,19 Z" fill="#ffffff"/><text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#22301f">patroli bounty…</text></g>
+        </g>
 
-          <div class="desk-unit">
-            <div class="bubble">patroli bounty…</div>
-            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
-            <div class="monitor"><div class="screen amber"><i></i><i></i><i></i><i></i></div></div>
-            <div class="desk"></div><div class="coffee" aria-hidden="true"></div>
-            <div class="nameplate">03 · MEJA BOUNTY<span>tiap 10 mnt — 4 submit nunggu</span></div>
-          </div>
+        <!-- ===== PUTRI — Arena & Konten ===== -->
+        <g>
+          <ellipse cx="350" cy="288" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="333" y="196" width="34" height="31" rx="9" fill="#e77fb0" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:.8s"><circle cx="350" cy="182" r="13.5" fill="#b388d9" stroke="#22301f" stroke-width="2.2"/><circle cx="350" cy="184" r="9.5" fill="#f6c48b"/><circle cx="346.5" cy="183" r="1.3" fill="#22301f"/><circle cx="353.5" cy="183" r="1.3" fill="#22301f"/><path d="M347,187.5 q3,2.5 6,0" stroke="#22301f" stroke-width="1.3" fill="none"/></g>
+          <polygon points="302,248 350,224 398,248 350,272" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="302,248 350,272 350,286 302,262" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="350,272 398,248 398,262 350,286" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="318,234 342,222 342,244 318,256" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <line class="cl" x1="322" y1="236" x2="337" y2="229" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.3s" x1="322" y1="243" x2="339" y2="234" stroke="#ffd21f" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.6s" x1="322" y1="250" x2="335" y2="243" stroke="#ff8a75" stroke-width="2.4"/>
+          <line x1="330" y1="256" x2="330" y2="260" stroke="#22301f" stroke-width="3"/>
+          <polygon points="350,252 368,244 376,249 358,257" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="337" y1="212" x2="343" y2="228" stroke="#e77fb0" stroke-width="8" stroke-linecap="round"/><line x1="343" y1="228" x2="348" y2="239" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="363" y1="212" x2="358" y2="229" stroke="#e77fb0" stroke-width="8" stroke-linecap="round"/><line x1="358" y1="229" x2="361" y2="238" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <g transform="translate(350,152)"><rect x="-34" y="-11" width="68" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-21" cy="0" r="4" fill="#e77fb0"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Putri</text></g>
+        </g>
 
-          <div class="desk-unit">
-            <div class="bubble">boost toko! ↑</div>
-            <div class="person"><div class="p-head"></div><div class="p-body"><span class="p-arm l"></span><span class="p-arm r"></span></div></div>
-            <div class="monitor"><div class="screen blue"><i></i><i></i><i></i><i></i></div></div>
-            <div class="desk"></div>
-            <div class="nameplate">04 · TOKO ESTISIX<span>boost tiap 60 mnt</span></div>
-          </div>
+        <!-- ===== NADIA — Pasar & Bounty ===== -->
+        <g>
+          <ellipse cx="528" cy="308" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="511" y="216" width="34" height="31" rx="9" fill="#3f9142" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:1.1s"><circle cx="528" cy="202" r="13.5" fill="#8e3b46" stroke="#22301f" stroke-width="2.2"/><circle cx="528" cy="204" r="9.5" fill="#eab078"/><circle cx="524.5" cy="203" r="1.3" fill="#22301f"/><circle cx="531.5" cy="203" r="1.3" fill="#22301f"/><path d="M525,207.5 q3,2.5 6,0" stroke="#22301f" stroke-width="1.3" fill="none"/></g>
+          <polygon points="480,268 528,244 576,268 528,292" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="480,268 528,292 528,306 480,282" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="528,292 576,268 576,282 528,306" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="496,254 520,242 520,264 496,276" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <line class="cl" x1="500" y1="256" x2="515" y2="249" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.3s" x1="500" y1="263" x2="517" y2="254" stroke="#ffd21f" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.6s" x1="500" y1="270" x2="513" y2="263" stroke="#ff8a75" stroke-width="2.4"/>
+          <line x1="508" y1="276" x2="508" y2="280" stroke="#22301f" stroke-width="3"/>
+          <polygon points="528,272 546,264 554,269 536,277" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="515" y1="232" x2="521" y2="248" stroke="#3f9142" stroke-width="8" stroke-linecap="round"/><line x1="521" y1="248" x2="526" y2="259" stroke="#eab078" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="541" y1="232" x2="536" y2="249" stroke="#3f9142" stroke-width="8" stroke-linecap="round"/><line x1="536" y1="249" x2="539" y2="258" stroke="#eab078" stroke-width="5" stroke-linecap="round"/></g>
+          <g transform="translate(528,172)"><rect x="-34" y="-11" width="68" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-21" cy="0" r="4" fill="#3f9142"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Nadia</text></g>
+        </g>
 
-          <div class="plant" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="printer" aria-hidden="true"></div>
+        <!-- ===== SARI — Produksi Video ===== -->
+        <g>
+          <ellipse cx="170" cy="325" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="153" y="233" width="34" height="31" rx="9" fill="#e4572e" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:.2s"><circle cx="170" cy="219" r="12" fill="#f6c48b" stroke="#22301f" stroke-width="2.2"/><path d="M158,221 a12,12 0 0,1 24,0 Z" fill="#26221f"/><circle cx="166" cy="222" r="1.4" fill="#22301f"/><circle cx="174" cy="222" r="1.4" fill="#22301f"/><path d="M166.5,227 q3.5,3 7,0" stroke="#22301f" stroke-width="1.4" fill="none"/></g>
+          <polygon points="122,285 170,261 218,285 170,309" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="122,285 170,309 170,323 122,299" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="170,309 218,285 218,299 170,323" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="138,271 162,259 162,281 138,293" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <line class="cl" x1="142" y1="273" x2="157" y2="266" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.3s" x1="142" y1="280" x2="159" y2="271" stroke="#ffd21f" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.6s" x1="142" y1="287" x2="154" y2="280" stroke="#ff8a75" stroke-width="2.4"/>
+          <line x1="150" y1="293" x2="150" y2="297" stroke="#22301f" stroke-width="3"/>
+          <polygon points="170,289 188,281 196,286 178,294" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="157" y1="249" x2="163" y2="265" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/><line x1="163" y1="265" x2="168" y2="276" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="183" y1="249" x2="178" y2="266" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/><line x1="178" y1="266" x2="181" y2="275" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <rect x="201" y="281" width="8" height="10" rx="2" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <path class="steam" style="animation-delay:.6s" d="M205,277 q2,-4 0,-8" stroke="#9a8f7a" stroke-width="1.6" fill="none"/>
+          <g transform="translate(170,189)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-17" cy="0" r="4" fill="#e4572e"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Sari</text></g>
+          <g class="bub" transform="translate(112,221)"><rect x="-49" y="-12" width="98" height="24" rx="12" fill="#ffffff" stroke="#22301f" stroke-width="2"/><path d="M-5,11 L5,11 L0,19 Z" fill="#ffffff"/><text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#22301f">edit… kirim ✓</text></g>
+        </g>
 
-          <div class="walkway" aria-hidden="true">
-            <div class="walker"><div class="w-bob"><div class="w-head"></div><div class="w-body"></div></div><span class="leg l"></span><span class="leg r"></span></div>
-            <div class="walker w2"><div class="w-bob"><div class="w-head"></div><div class="w-body"></div></div><span class="leg l"></span><span class="leg r"></span></div>
-          </div>
-        </div>
-      </div>
+        <!-- ===== FAJAR — Kompetisi Kode ===== -->
+        <g>
+          <ellipse cx="585" cy="360" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="568" y="268" width="34" height="31" rx="9" fill="#14666b" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:.6s"><circle cx="585" cy="254" r="12" fill="#f6c48b" stroke="#22301f" stroke-width="2.2"/><path d="M573,256 a12,12 0 0,1 24,0 Z" fill="#3a2a18"/><circle cx="581" cy="257" r="1.4" fill="#22301f"/><circle cx="589" cy="257" r="1.4" fill="#22301f"/><path d="M581.5,262 q3.5,3 7,0" stroke="#22301f" stroke-width="1.4" fill="none"/></g>
+          <polygon points="537,320 585,296 633,320 585,344" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="537,320 585,344 585,358 537,334" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="585,344 633,320 633,334 585,358" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="553,306 577,294 577,316 553,328" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <line class="cl" x1="557" y1="308" x2="572" y2="301" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.3s" x1="557" y1="315" x2="574" y2="306" stroke="#ffd21f" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.6s" x1="557" y1="322" x2="570" y2="315" stroke="#ff8a75" stroke-width="2.4"/>
+          <line x1="565" y1="328" x2="565" y2="332" stroke="#22301f" stroke-width="3"/>
+          <polygon points="585,324 603,316 611,321 593,329" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="572" y1="284" x2="578" y2="300" stroke="#14666b" stroke-width="8" stroke-linecap="round"/><line x1="578" y1="300" x2="583" y2="311" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="598" y1="284" x2="593" y2="301" stroke="#14666b" stroke-width="8" stroke-linecap="round"/><line x1="593" y1="301" x2="596" y2="310" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <g transform="translate(585,224)"><rect x="-34" y="-11" width="68" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-21" cy="0" r="4" fill="#14666b"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Fajar</text></g>
+        </g>
+
+        <!-- ===== DIMAS — Produksi Video (render) ===== -->
+        <g>
+          <ellipse cx="268" cy="362" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="251" y="270" width="34" height="31" rx="9" fill="#0e7c66" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:1.4s"><circle cx="268" cy="256" r="12" fill="#c98d54" stroke="#22301f" stroke-width="2.2"/><path d="M256,258 a12,12 0 0,1 24,0 Z" fill="#17130f"/><circle cx="264" cy="259" r="1.4" fill="#22301f"/><circle cx="272" cy="259" r="1.4" fill="#22301f"/><path d="M264.5,264 q3.5,3 7,0" stroke="#22301f" stroke-width="1.4" fill="none"/></g>
+          <polygon points="220,322 268,298 316,322 268,346" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="220,322 268,346 268,360 220,336" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="268,346 316,322 316,336 268,360" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="236,308 260,296 260,318 236,330" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <polygon points="240,310 256,302 256,308 240,316" fill="#e8e8e8"/>
+          <polygon points="240,310 250,305 250,311 240,316" fill="#35c26e"/>
+          <line class="cl" x1="240" y1="320" x2="254" y2="313" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.4s" x1="240" y1="326" x2="252" y2="320" stroke="#ffd21f" stroke-width="2.4"/>
+          <line x1="248" y1="330" x2="248" y2="334" stroke="#22301f" stroke-width="3"/>
+          <polygon points="268,326 286,318 294,323 276,331" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="255" y1="286" x2="261" y2="302" stroke="#0e7c66" stroke-width="8" stroke-linecap="round"/><line x1="261" y1="302" x2="266" y2="313" stroke="#c98d54" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="281" y1="286" x2="276" y2="303" stroke="#0e7c66" stroke-width="8" stroke-linecap="round"/><line x1="276" y1="303" x2="279" y2="312" stroke="#c98d54" stroke-width="5" stroke-linecap="round"/></g>
+          <polygon points="284,332 298,325 302,329 288,336" fill="#ffffff" stroke="#22301f" stroke-width="1.5"/>
+          <g transform="translate(268,226)"><rect x="-34" y="-11" width="68" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-21" cy="0" r="4" fill="#0e7c66"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Dimas</text></g>
+          <g class="bub" style="animation-delay:.9s" transform="translate(324,258)"><rect x="-47" y="-12" width="94" height="24" rx="12" fill="#ffffff" stroke="#22301f" stroke-width="2"/><path d="M-5,11 L5,11 L0,19 Z" fill="#ffffff"/><text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#22301f">render 60,6%</text></g>
+        </g>
+
+        <!-- ===== DEWI — Kompetisi Kode ===== -->
+        <g>
+          <ellipse cx="498" cy="378" rx="48" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="481" y="286" width="34" height="31" rx="9" fill="#e9a400" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:1.7s"><circle cx="498" cy="272" r="13.5" fill="#0e7c66" stroke="#22301f" stroke-width="2.2"/><circle cx="498" cy="274" r="9.5" fill="#f6c48b"/><circle cx="494.5" cy="273" r="1.3" fill="#22301f"/><circle cx="501.5" cy="273" r="1.3" fill="#22301f"/><path d="M495,277.5 q3,2.5 6,0" stroke="#22301f" stroke-width="1.3" fill="none"/></g>
+          <polygon points="450,338 498,314 546,338 498,362" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="450,338 498,362 498,376 450,352" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="498,362 546,338 546,352 498,376" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="466,324 490,312 490,334 466,346" fill="#22303a" stroke="#22301f" stroke-width="2"/>
+          <line class="cl" x1="470" y1="326" x2="485" y2="319" stroke="#7ee2ae" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.3s" x1="470" y1="333" x2="487" y2="324" stroke="#ffd21f" stroke-width="2.4"/>
+          <line class="cl" style="animation-delay:.6s" x1="470" y1="340" x2="483" y2="333" stroke="#ff8a75" stroke-width="2.4"/>
+          <line x1="478" y1="346" x2="478" y2="350" stroke="#22301f" stroke-width="3"/>
+          <polygon points="498,342 516,334 524,339 506,347" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="485" y1="302" x2="491" y2="318" stroke="#e9a400" stroke-width="8" stroke-linecap="round"/><line x1="491" y1="318" x2="496" y2="329" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="511" y1="302" x2="506" y2="319" stroke="#e9a400" stroke-width="8" stroke-linecap="round"/><line x1="506" y1="319" x2="509" y2="328" stroke="#f6c48b" stroke-width="5" stroke-linecap="round"/></g>
+          <g transform="translate(498,242)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-17" cy="0" r="4" fill="#e9a400"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Dewi</text></g>
+        </g>
+
+        <!-- ===== EKO — Pantau (tiga monitor) ===== -->
+        <g>
+          <ellipse cx="185" cy="405" rx="58" ry="9" fill="#b96f35" opacity="0.35"/>
+          <rect x="168" y="308" width="34" height="31" rx="9" fill="#6d6a60" stroke="#22301f" stroke-width="2.2"/>
+          <g class="ahead" style="animation-delay:.9s"><circle cx="185" cy="294" r="12" fill="#c98d54" stroke="#22301f" stroke-width="2.2"/><path d="M173,296 a12,12 0 0,1 24,0 Z" fill="#17130f"/><circle cx="181" cy="297" r="1.4" fill="#22301f"/><circle cx="189" cy="297" r="1.4" fill="#22301f"/><path d="M181.5,302 q3.5,3 7,0" stroke="#22301f" stroke-width="1.4" fill="none"/></g>
+          <polygon points="127,360 185,331 243,360 185,389" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="127,360 185,389 185,403 127,374" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="185,389 243,360 243,374 185,403" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="141,346 161,336 161,352 141,362" fill="#22303a" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="172,340 196,328 196,350 172,362" fill="#22303a" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="209,336 229,346 229,362 209,352" fill="#22303a" stroke="#22301f" stroke-width="1.8"/>
+          <line class="cl" x1="145" y1="348" x2="157" y2="342" stroke="#7ee2ae" stroke-width="2.2"/>
+          <line class="cl" style="animation-delay:.3s" x1="145" y1="355" x2="157" y2="349" stroke="#ffd21f" stroke-width="2.2"/>
+          <line class="cl" style="animation-delay:.2s" x1="176" y1="342" x2="192" y2="334" stroke="#7ee2ae" stroke-width="2.2"/>
+          <line class="cl" style="animation-delay:.5s" x1="176" y1="350" x2="192" y2="342" stroke="#ff8a75" stroke-width="2.2"/>
+          <line class="cl" style="animation-delay:.4s" x1="213" y1="342" x2="225" y2="348" stroke="#7ee2ae" stroke-width="2.2"/>
+          <line class="cl" style="animation-delay:.7s" x1="213" y1="349" x2="225" y2="355" stroke="#ffd21f" stroke-width="2.2"/>
+          <polygon points="185,364 203,356 211,361 193,369" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <g class="arm"><line x1="172" y1="324" x2="178" y2="340" stroke="#6d6a60" stroke-width="8" stroke-linecap="round"/><line x1="178" y1="340" x2="183" y2="351" stroke="#c98d54" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="arm" style="animation-delay:.13s"><line x1="198" y1="324" x2="193" y2="341" stroke="#6d6a60" stroke-width="8" stroke-linecap="round"/><line x1="193" y1="341" x2="196" y2="350" stroke="#c98d54" stroke-width="5" stroke-linecap="round"/></g>
+          <rect x="226" y="356" width="8" height="10" rx="2" fill="#ffffff" stroke="#22301f" stroke-width="1.8"/>
+          <path class="steam" style="animation-delay:1.1s" d="M230,352 q2,-4 0,-8" stroke="#9a8f7a" stroke-width="1.6" fill="none"/>
+          <g transform="translate(185,264)"><rect x="-26" y="-11" width="52" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-13" cy="0" r="4" fill="#6d6a60"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Eko</text></g>
+        </g>
+
+        <!-- ===== RANI — berdiri di Rapat ===== -->
+        <g>
+          <line x1="332" y1="401" x2="330" y2="423" stroke="#37414a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="344" y1="401" x2="346" y2="423" stroke="#37414a" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="329" cy="424" rx="5" ry="2.5" fill="#22301f"/>
+          <ellipse cx="347" cy="424" rx="5" ry="2.5" fill="#22301f"/>
+          <rect x="322" y="363" width="32" height="40" rx="9" fill="#a05eb5" stroke="#22301f" stroke-width="2.2"/>
+          <line x1="352" y1="371" x2="368" y2="359" stroke="#a05eb5" stroke-width="7" stroke-linecap="round"/>
+          <line x1="368" y1="359" x2="377" y2="353" stroke="#eab078" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="324" y1="371" x2="321" y2="381" stroke="#a05eb5" stroke-width="7" stroke-linecap="round"/>
+          <line x1="321" y1="381" x2="317" y2="391" stroke="#eab078" stroke-width="4.5" stroke-linecap="round"/>
+          <g class="ahead" style="animation-delay:.5s"><circle cx="338" cy="349" r="11" fill="#eab078" stroke="#22301f" stroke-width="2.2"/><path d="M327,351 a11,11 0 0,1 22,0 Z" fill="#26221f"/><circle cx="338" cy="335" r="5" fill="#26221f" stroke="#22301f" stroke-width="1.5"/><circle cx="334.5" cy="348" r="1.3" fill="#22301f"/><circle cx="341.5" cy="348" r="1.3" fill="#22301f"/><path d="M335,353 q3,2.5 6,0" stroke="#22301f" stroke-width="1.3" fill="none"/></g>
+          <g transform="translate(338,285)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-17" cy="0" r="4" fill="#a05eb5"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Rani</text></g>
+        </g>
+
+        <!-- ===== RAPAT — meja + kursi ===== -->
+        <g>
+          <ellipse cx="450" cy="434" rx="78" ry="11" fill="#b96f35" opacity="0.35"/>
+          <polygon points="394,368 408,361 422,368 408,375" fill="#b7792f" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="478,368 492,361 506,368 492,375" fill="#b7792f" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="382,392 450,358 518,392 450,426" fill="#f7c873" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="382,392 450,426 450,438 382,404" fill="#d99a3f" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="450,426 518,392 518,404 450,438" fill="#c07f2a" stroke="#22301f" stroke-width="2.2"/>
+          <polygon points="404,392 424,382 424,394 404,404" fill="#22303a" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="452,398 468,390 472,395 456,403" fill="#ffffff" stroke="#22301f" stroke-width="1.5"/>
+          <rect x="478" y="388" width="7" height="9" rx="2" fill="#ffffff" stroke="#22301f" stroke-width="1.5"/>
+          <polygon points="394,424 408,417 422,424 408,431" fill="#b7792f" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="394,424 408,431 408,437 394,430" fill="#a5661f" stroke="#22301f" stroke-width="1.8"/>
+          <polygon points="464,424 478,417 492,424 478,431" fill="#e8e2d2" stroke="#22301f" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polygon points="464,424 478,431 478,437 464,430" fill="#d8d2c2" stroke="#22301f" stroke-width="1.8" stroke-dasharray="4 3"/>
+        </g>
+
+        <!-- ===== GILANG — kurir paket, mondar-mandir ===== -->
+        <g>
+          <animateMotion dur="17s" repeatCount="indefinite" path="M205,378 L355,336 L462,348 L295,400 Z"/>
+          <g class="wbob">
+            <line class="leg" x1="-3" y1="-15" x2="-5" y2="0" stroke="#37414a" stroke-width="5" stroke-linecap="round"/>
+            <line class="leg" style="animation-delay:.15s" x1="3" y1="-15" x2="5" y2="0" stroke="#37414a" stroke-width="5" stroke-linecap="round"/>
+            <rect x="-11" y="-43" width="22" height="29" rx="7" fill="#e4572e" stroke="#22301f" stroke-width="2.2"/>
+            <rect x="10" y="-32" width="18" height="15" fill="#c9852f" stroke="#22301f" stroke-width="1.8"/>
+            <g class="ahead"><circle cx="0" cy="-55" r="10.5" fill="#a96f3a" stroke="#22301f" stroke-width="2.2"/><path d="M-10.5,-57 a10.5,10.5 0 0,1 21,0 Z" fill="#17130f"/><circle cx="-3.5" cy="-54" r="1.2" fill="#22301f"/><circle cx="3.5" cy="-54" r="1.2" fill="#22301f"/></g>
+            <g transform="translate(0,-84)"><rect x="-38" y="-11" width="76" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-25" cy="0" r="4" fill="#e4572e"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Gilang</text></g>
+          </g>
+        </g>
+
+        <!-- ===== MAYA — admin kas, antar berkas ===== -->
+        <g>
+          <animateMotion dur="21s" begin="-8s" repeatCount="indefinite" path="M250,300 L470,238 L620,262 L430,330 Z"/>
+          <g class="wbob">
+            <line class="leg" x1="-3" y1="-15" x2="-5" y2="0" stroke="#37414a" stroke-width="5" stroke-linecap="round"/>
+            <line class="leg" style="animation-delay:.15s" x1="3" y1="-15" x2="5" y2="0" stroke="#37414a" stroke-width="5" stroke-linecap="round"/>
+            <rect x="-11" y="-43" width="22" height="29" rx="7" fill="#2f6fde" stroke="#22301f" stroke-width="2.2"/>
+            <rect x="10" y="-34" width="13" height="17" fill="#f2b134" stroke="#22301f" stroke-width="1.8"/>
+            <g class="ahead" style="animation-delay:.7s"><circle cx="0" cy="-56" r="12" fill="#d96f4e" stroke="#22301f" stroke-width="2.2"/><circle cx="0" cy="-54.5" r="8.5" fill="#f6c48b"/><circle cx="-3" cy="-54" r="1.1" fill="#22301f"/><circle cx="3" cy="-54" r="1.1" fill="#22301f"/></g>
+            <g transform="translate(0,-84)"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-17" cy="0" r="4" fill="#2f6fde"/><text x="7" y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff6e0">Maya</text></g>
+          </g>
+        </g>
+
+        <!-- label rapat + kursi kamu -->
+        <g transform="translate(450,452)"><rect x="-40" y="-12" width="80" height="24" rx="12" fill="#1d5c43" stroke="#123c2b" stroke-width="1.5"/><circle cx="-26" cy="0" r="4.5" fill="#f2b134"/><text x="7" y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" letter-spacing="1" fill="#fdf6df">RAPAT</text></g>
+        <g transform="translate(600,452)"><rect x="-86" y="-12" width="172" height="24" rx="12" fill="#2f3a33" stroke="#22301f" stroke-width="1.5"/><circle cx="-72" cy="0" r="4.5" fill="#f0bc45"/><text x="8" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff6e0">KURSI KAMU · KOSONG</text></g>
+      </svg>
     </div>
+    <script>
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var isoSvg = document.getElementById('isoSvg');
+        if (isoSvg && isoSvg.pauseAnimations) isoSvg.pauseAnimations();
+      }
+    </script>
 
     <div class="feed" aria-label="Papan aktivitas kantor">
       <span class="flabel">Papan aktivitas</span>
-      <p id="feedText">Malam ini — render video tidur dinyalakan lagi: 12.047 dari 19.890 frame.</p>
+      <p id="feedText">Malam ini — Dimas nyalain lagi render video tidur: 12.047 dari 19.890 frame.</p>
     </div>
 
     <div class="crew">
       <article class="worker">
         <div class="whead">
-          <span class="ava">01</span>
-          <div><h3>Studio Shorts</h3><div class="role">Karyawan konten harian</div></div>
+          <span class="ava">SR</span>
+          <div><h3>Sari · Studio Shorts</h3><div class="role">Karyawan konten harian</div></div>
           <span class="dot done" aria-label="Status: selesai shift"></span>
         </div>
         <p class="doing">Baru aja <b>kelar shift: 3 dari 3 Shorts tayang</b> hari ini. Sekarang lagi nyiapin bahan besok — naskahnya Marisol, bahasanya aku/kamu.</p>
@@ -394,8 +676,8 @@
 
       <article class="worker">
         <div class="whead">
-          <span class="ava">02</span>
-          <div><h3>Mesin Render</h3><div class="role">Karyawan lembur malam</div></div>
+          <span class="ava">DM</span>
+          <div><h3>Dimas · Mesin Render</h3><div class="role">Karyawan lembur malam</div></div>
           <span class="dot run" aria-label="Status: sedang bekerja"></span>
         </div>
         <p class="doing">Lagi <b>merender video “Kenapa Tidur Kita Aneh Banget?” v2</b> — <span class="mono">12.047 / 19.890 frame</span>. Nggak boleh diganggu; render panjang cuma jalan malam.</p>
@@ -405,8 +687,8 @@
 
       <article class="worker">
         <div class="whead">
-          <span class="ava">03</span>
-          <div><h3>Meja Bounty</h3><div class="role">Karyawan make.fun</div></div>
+          <span class="ava">BN</span>
+          <div><h3>Bima &amp; Nadia · Meja Bounty</h3><div class="role">Karyawan make.fun</div></div>
           <span class="dot wait" aria-label="Status: menunggu hasil"></span>
         </div>
         <p class="doing">Lagi <b>patroli bounty baru tiap 10 menit</b> — ada yang cocok, langsung digarap + submit tanpa nunggu perintah. Sambil itu mantau 4 submit yang belum dinilai <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span></p>
@@ -415,8 +697,8 @@
 
       <article class="worker">
         <div class="whead">
-          <span class="ava">04</span>
-          <div><h3>Kas RT</h3><div class="role">Karyawan keuangan warga</div></div>
+          <span class="ava">MY</span>
+          <div><h3>Maya · Kas RT</h3><div class="role">Karyawan keuangan warga</div></div>
           <span class="dot watch" aria-label="Status: siaga otomatis"></span>
         </div>
         <p class="doing">Lagi <b>jaga kas perelek 60 warga</b>. Sinkron ke Google Sheet jalan sendiri tiap jam — dia kebanyakan duduk manis, angkanya yang gerak.</p>
@@ -425,8 +707,8 @@
 
       <article class="worker">
         <div class="whead">
-          <span class="ava">05</span>
-          <div><h3>Meja Pantau</h3><div class="role">Karyawan pengintai</div></div>
+          <span class="ava">EK</span>
+          <div><h3>Eko · Meja Pantau</h3><div class="role">Karyawan pengintai</div></div>
           <span class="dot watch" aria-label="Status: siaga memantau"></span>
         </div>
         <p class="doing">Lagi <b>ngintip tiga layar</b>: Snake Bed v2 bertarung di Open Arena, 7 tiket XE Bounty nunggu triage, tawaran NFT dicek tiap pagi. Diam bukan nganggur — dia bunyi cuma kalau ada perubahan.</p>
@@ -435,8 +717,8 @@
 
       <article class="worker">
         <div class="whead">
-          <span class="ava">06</span>
-          <div><h3>Toko ESTISIX</h3><div class="role">Karyawan jaga toko</div></div>
+          <span class="ava">GL</span>
+          <div><h3>Gilang · Toko ESTISIX</h3><div class="role">Karyawan jaga toko</div></div>
           <span class="dot run" aria-label="Status: sedang bekerja"></span>
         </div>
         <p class="doing">Lagi <b>jaga toko Toco + boost produk tiap 60 menit</b>: Kemeja Tartan Rp152.000 dan Blouse 4 Motif Rp117.000. Channel sebelah (GamezRoast, Nah!, zuperkidz, Hahahihi) lagi antri giliran produksi.</p>
@@ -664,12 +946,12 @@
 
   /* papan aktivitas — gantian nunjukin gerak-gerik kantor */
   var FEED = [
-    'Malam ini — render video tidur dinyalakan lagi: 12.047 dari 19.890 frame.',
-    'Tiap 10 menit — Meja Bounty patroli make.fun, bounty baru langsung digas.',
-    'Tiap 60 menit — Toko ESTISIX nge-boost Kemeja Tartan & Blouse 4 Motif di Toco.',
-    'Tiap jam — Kas RT sinkron otomatis ke Google Sheet, 60 warga tercatat.',
+    'Malam ini — Dimas nyalain lagi render video tidur: 12.047 dari 19.890 frame.',
+    'Tiap 10 menit — Bima patroli make.fun, bounty baru langsung digas.',
+    'Tiap 60 menit — Gilang nge-boost Toko ESTISIX: Kemeja Tartan & Blouse 4 Motif di Toco.',
+    'Tiap jam — Maya sinkronin Kas RT ke Google Sheet, 60 warga tercatat.',
     'Tiap pagi — Meja Pantau cek tawaran NFT; diam kalau tidak ada perubahan.',
-    'Hari ini — Studio Shorts beres 3/3: ketawa menular, hidung mampet, tahan napas di air dingin.',
+    'Hari ini — Sari beresin Studio Shorts 3/3: ketawa menular, hidung mampet, tahan napas di air dingin.',
     'Masih kosong — Kursi Kamu: 2 keputusan belum diambil.'
   ];
   var feedEl = document.getElementById('feedText');
