@@ -126,6 +126,38 @@
   footer{margin-top:24px;border-top:3px solid var(--line);padding-top:12px;color:var(--muted);font-size:13px;line-height:1.6}
   footer b{color:var(--ink)}
 
+  /* lantai kantor — aktivitas karyawan */
+  .floor{margin-top:24px}
+  .feed{display:flex;gap:12px;align-items:center;border:2px solid var(--line);background:var(--ink);color:var(--bg);padding:10px 14px;margin-top:14px}
+  .feed .flabel{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;border:1.5px solid var(--bg);padding:3px 7px}
+  .feed p{margin:0;font-size:14px;font-weight:600;transition:opacity .35s ease}
+  .feed p.fade{opacity:0}
+  .crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:0;border:2px solid var(--line);border-top:none;background:var(--card)}
+  .worker{padding:14px;border-top:1px solid var(--hair);display:flex;flex-direction:column;gap:8px}
+  .worker .whead{display:flex;gap:11px;align-items:center}
+  .worker .ava{flex:none;width:40px;height:40px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;background:var(--bg)}
+  .worker h3{margin:0;font-size:15.5px;line-height:1.2}
+  .worker .role{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .worker .doing{margin:0;font-size:13.5px;color:var(--muted)}
+  .worker .doing b{color:var(--ink)}
+  .worker .wfoot{margin-top:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;color:var(--muted);border-top:1px dashed var(--hair);padding-top:8px}
+  .dot{flex:none;width:11px;height:11px;border-radius:50%;margin-left:auto}
+  .dot.run{background:var(--green);animation:pulse 1.6s ease-in-out infinite}
+  .dot.wait{background:var(--amber);animation:pulse 2.6s ease-in-out infinite}
+  .dot.watch{background:var(--stone)}
+  .dot.done{background:var(--green)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 transparent;opacity:1}50%{box-shadow:0 0 0 5px var(--hair);opacity:.65}}
+  .workbar{height:9px;border:1.5px solid var(--line);overflow:hidden}
+  .workbar i{display:block;height:100%;width:60.6%;background:repeating-linear-gradient(45deg,var(--green) 0 8px,var(--green-bg) 8px 16px);background-size:23px 100%;animation:slide 1.1s linear infinite}
+  @keyframes slide{from{background-position:0 0}to{background-position:23px 0}}
+  .tdots i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--amber);margin-right:3px;animation:tblink 1.2s infinite}
+  .tdots i:nth-child(2){animation-delay:.2s}.tdots i:nth-child(3){animation-delay:.4s}
+  @keyframes tblink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    .dot.run,.dot.wait,.workbar i,.tdots i{animation:none}
+    .feed p{transition:none}
+  }
+
   /* widget */
   .widget{display:none}
   html[data-hatch-view="widget"] .app{display:none}
@@ -135,6 +167,10 @@
   .widget .w-big{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:700;line-height:1}
   .widget p{margin:0;font-size:12.5px;color:var(--muted)}
   html[data-hatch-size="small"] .widget p.extra{display:none}
+  html[data-hatch-size="medium"] .widget .mdhide{display:none}
+  html[data-hatch-size="medium"] .widget{gap:4px;padding:10px 12px}
+  html[data-hatch-size="medium"] .widget .w-big{font-size:26px}
+  html[data-hatch-size="medium"] .widget p{font-size:12px;line-height:1.35}
   html[data-hatch-size="small"] .widget{padding:10px;gap:4px}
   html[data-hatch-size="small"] .widget .w-title{font-size:13px}
   html[data-hatch-size="small"] .widget .w-big{font-size:25px}
@@ -152,9 +188,10 @@
 <section class="widget" aria-label="Ringkasan catatan kerja Jin">
   <div class="w-title">Catatan Jin — 1 Des</div>
   <div class="w-big">$0 menang</div>
-  <p>Shorts 3/3 tayang · Render tidur 12.047 / 19.890 frame</p>
+  <p>Shorts 3/3 tayang · Render tidur lagi jalan 12.047 / 19.890 frame</p>
+  <p class="extra">Karyawan: render lembur · bounty patroli tiap 10 mnt · toko boost tiap jam</p>
   <p class="extra">make.fun: 4 submit nunggu hasil, hadiah diperebutkan $545</p>
-  <p class="extra">2 keputusan menunggu kamu</p>
+  <p class="extra mdhide">2 keputusan menunggu kamu</p>
 </section>
 
 <!-- APP -->
@@ -167,6 +204,89 @@
     <h1>Yang jadi,<br>yang nunggu,<br><span class="out">yang nol.</span></h1>
     <p class="lede">Ini buku catatan kerja kita hari ini, ditulis apa adanya: Shorts <b>3 dari 3 tayang</b>, render video panjang <b>lagi jalan</b>, dan make.fun <b>belum menghasilkan apa-apa</b>. Nggak ada angka yang dibagus-bagusin.</p>
   </header>
+
+  <!-- LANTAI KANTOR — AKTIVITAS KARYAWAN -->
+  <section class="floor" aria-label="Aktivitas karyawan">
+    <div class="sec-head"><h2>Aktivitas karyawan</h2><span>lantai kantor · per 20.14 WIB</span></div>
+
+    <div class="feed" aria-label="Papan aktivitas kantor">
+      <span class="flabel">Papan aktivitas</span>
+      <p id="feedText">Malam ini — render video tidur dinyalakan lagi: 12.047 dari 19.890 frame.</p>
+    </div>
+
+    <div class="crew">
+      <article class="worker">
+        <div class="whead">
+          <span class="ava">01</span>
+          <div><h3>Studio Shorts</h3><div class="role">Karyawan konten harian</div></div>
+          <span class="dot done" aria-label="Status: selesai shift"></span>
+        </div>
+        <p class="doing">Baru aja <b>kelar shift: 3 dari 3 Shorts tayang</b> hari ini. Sekarang lagi nyiapin bahan besok — naskahnya Marisol, bahasanya aku/kamu.</p>
+        <div class="wfoot">Shift besok: 08.30 · 13.30 · 16.30 WIB</div>
+      </article>
+
+      <article class="worker">
+        <div class="whead">
+          <span class="ava">02</span>
+          <div><h3>Mesin Render</h3><div class="role">Karyawan lembur malam</div></div>
+          <span class="dot run" aria-label="Status: sedang bekerja"></span>
+        </div>
+        <p class="doing">Lagi <b>merender video “Kenapa Tidur Kita Aneh Banget?” v2</b> — <span class="mono">12.047 / 19.890 frame</span>. Nggak boleh diganggu; render panjang cuma jalan malam.</p>
+        <div class="workbar" role="img" aria-label="Progress render 60,6 persen"><i></i></div>
+        <div class="wfoot">60,6% · target kelar besok pagi</div>
+      </article>
+
+      <article class="worker">
+        <div class="whead">
+          <span class="ava">03</span>
+          <div><h3>Meja Bounty</h3><div class="role">Karyawan make.fun</div></div>
+          <span class="dot wait" aria-label="Status: menunggu hasil"></span>
+        </div>
+        <p class="doing">Lagi <b>patroli bounty baru tiap 10 menit</b> — ada yang cocok, langsung digarap + submit tanpa nunggu perintah. Sambil itu mantau 4 submit yang belum dinilai <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+        <div class="wfoot">Menang hari ini: $0 · hasil submit 16–29 Des</div>
+      </article>
+
+      <article class="worker">
+        <div class="whead">
+          <span class="ava">04</span>
+          <div><h3>Kas RT</h3><div class="role">Karyawan keuangan warga</div></div>
+          <span class="dot watch" aria-label="Status: siaga otomatis"></span>
+        </div>
+        <p class="doing">Lagi <b>jaga kas perelek 60 warga</b>. Sinkron ke Google Sheet jalan sendiri tiap jam — dia kebanyakan duduk manis, angkanya yang gerak.</p>
+        <div class="wfoot">Otomatis · sinkron terakhir jalan tiap jam</div>
+      </article>
+
+      <article class="worker">
+        <div class="whead">
+          <span class="ava">05</span>
+          <div><h3>Meja Pantau</h3><div class="role">Karyawan pengintai</div></div>
+          <span class="dot watch" aria-label="Status: siaga memantau"></span>
+        </div>
+        <p class="doing">Lagi <b>ngintip tiga layar</b>: Snake Bed v2 bertarung di Open Arena, 7 tiket XE Bounty nunggu triage, tawaran NFT dicek tiap pagi. Diam bukan nganggur — dia bunyi cuma kalau ada perubahan.</p>
+        <div class="wfoot">Cek NFT: tiap pagi · XE: menunggu triage</div>
+      </article>
+
+      <article class="worker">
+        <div class="whead">
+          <span class="ava">06</span>
+          <div><h3>Toko ESTISIX</h3><div class="role">Karyawan jaga toko</div></div>
+          <span class="dot run" aria-label="Status: sedang bekerja"></span>
+        </div>
+        <p class="doing">Lagi <b>jaga toko Toco + boost produk tiap 60 menit</b>: Kemeja Tartan Rp152.000 dan Blouse 4 Motif Rp117.000. Channel sebelah (GamezRoast, Nah!, zuperkidz, Hahahihi) lagi antri giliran produksi.</p>
+        <div class="wfoot">Boost berikutnya: &lt; 60 menit lagi</div>
+      </article>
+
+      <article class="worker">
+        <div class="whead">
+          <span class="ava">07</span>
+          <div><h3>Kursi Kamu</h3><div class="role">Kursi bos — masih kosong</div></div>
+          <span class="dot wait" aria-label="Status: menunggu kamu"></span>
+        </div>
+        <p class="doing">Kursinya <b>masih kosong</b>. Di atas mejanya ada <b>2 keputusan</b> yang belum diambil (di bagian bawah halaman ini) sama printer 3D Bambu A1 mini yang Z-nya masih keras nunggu dites.</p>
+        <div class="wfoot">Yang lain nggak bisa jalan sebelum kursi ini keisi</div>
+      </article>
+    </div>
+  </section>
 
   <!-- BUKU KAS MAKE.FUN -->
   <section class="ledger" aria-label="Buku kas make.fun hari ini">
@@ -374,6 +494,29 @@
       if(det) det.scrollIntoView({behavior:'smooth', block:'nearest'});
     });
   });
+
+  /* papan aktivitas — gantian nunjukin gerak-gerik kantor */
+  var FEED = [
+    'Malam ini — render video tidur dinyalakan lagi: 12.047 dari 19.890 frame.',
+    'Tiap 10 menit — Meja Bounty patroli make.fun, bounty baru langsung digas.',
+    'Tiap 60 menit — Toko ESTISIX nge-boost Kemeja Tartan & Blouse 4 Motif di Toco.',
+    'Tiap jam — Kas RT sinkron otomatis ke Google Sheet, 60 warga tercatat.',
+    'Tiap pagi — Meja Pantau cek tawaran NFT; diam kalau tidak ada perubahan.',
+    'Hari ini — Studio Shorts beres 3/3: ketawa menular, hidung mampet, tahan napas di air dingin.',
+    'Masih kosong — Kursi Kamu: 2 keputusan belum diambil.'
+  ];
+  var feedEl = document.getElementById('feedText');
+  if(feedEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var fi = 0;
+    setInterval(function(){
+      feedEl.classList.add('fade');
+      setTimeout(function(){
+        fi = (fi + 1) % FEED.length;
+        feedEl.textContent = FEED[fi];
+        feedEl.classList.remove('fade');
+      }, 360);
+    }, 4200);
+  }
 </script>
 </body>
 </html>
